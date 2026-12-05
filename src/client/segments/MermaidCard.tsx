@@ -11,8 +11,18 @@
  * (verified against the shipped guard), so a bare fence becomes exactly the
  * same node a ```dsh-ui card would carry — one render path, one chrome.
  *
+ * `timeline` is handled BEFORE the engine, not by it: the vendored renderer
+ * whitelists ten mermaid kinds and `timeline` is not one of them, so a
+ * timeline fence used to throw inside the engine and land on the
+ * "图表渲染失败，已显示源码" frame (see `mermaid-timeline.ts` for the full
+ * diagnosis). GenUI's own native `timeline` node renders the same information
+ * as a rail of dots, so the source is parsed into that node here and never
+ * reaches the engine. A source the parser cannot represent losslessly still
+ * takes the engine path below, unchanged.
+ *
  * Degradation chain (never a blank frame, never a raw JS dump):
  * - guard rejects the node (empty/oversized body) → source `<pre>`;
+ * - timeline source outside the lossless subset → engine path (unchanged);
  * - engine asset missing / 404 / kind not whitelisted → genui's own source
  *   frame + hint (its error state), which is also what a Reader stream shows
  *   before settle because the mdast path keeps the CodeBlock while streaming;
@@ -24,6 +34,7 @@
  */
 import { memo, useEffect } from 'react'
 import { timeMermaidRender } from './render-timing.js'
+import { parseMermaidTimeline } from './mermaid-timeline.js'
 import { ErrorBoundary as GenuiErrorBoundary, GenuiBlock, processGenuiSpec } from '@changfenhuang/dsh-genui/embed'
 
 export interface MermaidCardProps {
@@ -63,10 +74,35 @@ export const MermaidCard = memo(function MermaidCard({ code, segKey, channel = '
   }, [channel, segKey])
   const source = String(code ?? '')
   if (source.trim() === '') return null
+
+  // timeline first: it is the one kind the engine cannot render at all, and
+  // the native node expresses it exactly. Anything the parser refuses falls
+  // through to the engine untouched.
+  const timeline = parseMermaidTimeline(source)
+  if (timeline !== undefined) {
+    const asTimeline = processGenuiSpec({
+      // A mermaid `title` belongs to the diagram, which the native node has no
+      // field for — a flat card carries it without adding elevation, so the
+      // block still reads as a figure rather than a floating panel.
+      items: [timeline.title === undefined
+        ? { type: 'timeline', items: timeline.items }
+        : { type: 'card', flat: true, title: timeline.title, items: [{ type: 'timeline', items: timeline.items }] }],
+    })
+    if (asTimeline.spec) {
+      return (
+        <div data-tidy-mermaid="" data-tidy-mermaid-kind="timeline" data-tidy-mermaid-channel={channel}>
+          <GenuiErrorBoundary>
+            <GenuiBlock spec={asTimeline.spec} stateKey={`${channel}:${segKey}`} />
+          </GenuiErrorBoundary>
+        </div>
+      )
+    }
+  }
+
   const built = processGenuiSpec({ items: [{ type: 'mermaid', code: source }] })
   if (!built.spec) return <MermaidSource code={source} />
   return (
-    <div data-tidy-mermaid="" data-tidy-mermaid-channel={channel}>
+    <div data-tidy-mermaid="" data-tidy-mermaid-kind="engine" data-tidy-mermaid-channel={channel}>
       <GenuiErrorBoundary>
         <GenuiBlock spec={built.spec} stateKey={`${channel}:${segKey}`} />
       </GenuiErrorBoundary>

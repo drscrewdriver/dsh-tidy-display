@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.3 (2026-12-05)
+
+**修：```mermaid timeline 围栏 100% 渲染失败，退化成源码 + "图表渲染失败，已显示源码"。**
+
+- 根因不在我们的代码里，是**引擎白名单与 mermaid 自身语法不一致**：`@changfenhuang/dsh-genui` 的 `mermaid-core.ts` 用 `ALLOWED_KINDS` 卡住 10 种图（flowchart/graph/sequenceDiagram/classDiagram/stateDiagram/gantt/pie/erDiagram/journey/gitGraph），**`timeline` 不在其中**——于是 `renderMermaid` 直接 `throw new Error("mermaid kind 'timeline' is not allowed")`，`MermaidNode` 落到 error 态显示源码。而 genui 自己的 `timeline` **组件**是完全可用的（rail + 圆点 + title/time），这是两个不同的东西。
+- 不修第三方包（`node_modules/` 里的改动一装就没），改用**源码级接管**：新增 `src/client/segments/mermaid-timeline.ts`，把 timeline 源码解析成 genui **原生 timeline 节点**，走同一条 `GenuiBlock` 渲染路径，根本不进引擎。`title` 行用 `card[flat]` 承载（原生节点没有标题字段，flat 卡只给标题不给浮起阴影，仍是插画块观感）。
+- **无损子集原则**（安全契约）：只接管能 100% 忠实表达的子集。出现 `section` 分组、`:::` 事件类样式、重复 `title`、非空 `timeline <参数>` 头、未闭合 frontmatter、无法解析的行 —— 一律 `return undefined`，**原样退回引擎路径**，行为与修复前完全一致。宁可不动，也不半渲染。
+- 解析细节：`period : event : event` 按 mermaid 自己的 `:` 语义切分，**一条行的刻度只落在首事件上**（同刻事件不重复画同一时间戳）；`period` 独占一行时保留为无刻度的条目；`%%` 注释丢弃；YAML frontmatter / `%%{init}%%` 剥离（纯主题，无损）；CRLF 兼容。
+- 新增 `tests/mermaid-timeline.test.ts`（9 例，含**真实事故样本**：session-3be579c6 那段 office skill 时间轴，逐条断言标题/刻度/事件不丢、事件文本不带日期前缀）；全量门禁 250 tests / 250 pass，typecheck 通过。
+
 ## 0.9.0 (2026-11-28)
 
 **新：Mermaid 渲染计时探针（设置卡「Mermaid 渲染计时」分节，默认关闭）。**
