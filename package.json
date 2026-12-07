@@ -48,7 +48,9 @@
     "link:harness": "node scripts/link-harness-dependencies.mjs",
     "lint": "eslint .",
     "check": "npm run typecheck && npm run lint && npm test",
-    "prepack": "npm run build"
+    "prepack": "npm run build",
+    "check:version": "node scripts/star-version.mjs --check",
+    "prebuild": "node scripts/star-version.mjs"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.2",
