@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.5 (2026-12-14)
+
+**重打 0.9.5：0.9.4 的 tag CI 因 lockfile 未随 peer 声明重生而红，本版只修发布面。**
+
+- scripts/hosts.mjs：supportedHosts 追加 0.3.0-rc.1，peerRange 上限抬到 <0.4.0-0（此前手改 package.json 被 sync-hosts 回退）。
+- pnpm-lock.yaml 重生成（react peer 放宽为 ^18.2.0 || ^19.0.0、12 个 dsh-* peer 抬上界）。
+- 八语 README 的 host-compat 管理块由 sync-hosts 重新下发。
+- 验证：node scripts/sync-hosts.mjs 退 0；pnpm install --frozen-lockfile --lockfile-only 退 0。
+
 ## 0.9.4 (2026-12-13)
 
 **0.3.0-rc.1 兼容声明：宿主上界与 React peer 一并放宽。**
