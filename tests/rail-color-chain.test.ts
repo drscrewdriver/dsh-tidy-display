@@ -87,7 +87,15 @@ test('hue and light metadata stay aligned with the palettes', () => {
   assert.deepEqual(Object.keys(NAV_HUE_LABELS).sort(), [...NAV_HUE_KEYS].sort());
   assert.deepEqual(Object.keys(NAV_HUE_PREVIEW).sort(), [...NAV_HUE_KEYS].sort());
   assert.deepEqual([...NAV_LIGHT_KEYS], ['l1', 'l2', 'l3', 'l4', 'l5']);
-  assert.equal(NAV_LIGHT_LABELS.l3, '中');
+  assert.deepEqual(NAV_HUE_LABELS, {
+    gray: '灰', black: '黑', white: '白', blue: '蓝', violet: '紫',
+    cyan: '青', green: '绿', orange: '橙', red: '红',
+  });
+  assert.deepEqual(NAV_HUE_PREVIEW, {
+    gray: '#9e9e9e', black: '#111111', white: '#f5f5f5', blue: '#3b82f6', violet: '#8b5cf6',
+    cyan: '#06b6d4', green: '#22c55e', orange: '#f97316', red: '#ef4444',
+  });
+  assert.deepEqual(NAV_LIGHT_LABELS, { l1: '极浅', l2: '浅', l3: '中', l4: '深', l5: '极深' });
 });
 
 test('applyNavColors writes the resolved pair into the root CSS variables', () => {
