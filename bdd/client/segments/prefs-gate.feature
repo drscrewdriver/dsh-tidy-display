@@ -3,7 +3,7 @@
 # @bdd-anchor: SegmentPrefsSnapshot
 # @bdd-anchor: segmentPrefsSnapshot
 # @bdd-anchor: setSegmentPrefsSnapshot
-# @bdd-hash: b7adb7c497ee
+# @bdd-hash: 9b07e6bacc83
 
 Feature: client/segments/prefs-gate
   作为本仓维护者

@@ -1,7 +1,7 @@
 # @bdd-source: src/client/WaitClock.tsx
 # @bdd-anchor: WAIT_OVERTIME_MS
 # @bdd-anchor: WaitClock
-# @bdd-hash: 409ed648fcab
+# @bdd-hash: 7085c6b95ded
 
 Feature: client/WaitClock
   作为本仓维护者

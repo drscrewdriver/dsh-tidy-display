@@ -5,7 +5,7 @@
 # @bdd-anchor: VARIANT_TITLES
 # @bdd-anchor: classifyTool
 # @bdd-anchor: ToolRowModel
-# @bdd-hash: 61debe092547
+# @bdd-hash: 2df603a7990b
 
 Feature: client/native/tool-call-model
   作为本仓维护者

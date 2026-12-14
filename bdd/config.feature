@@ -3,7 +3,7 @@
 # @bdd-anchor: READER_CONFIG_FIELDS
 # @bdd-anchor: ReaderConfig
 # @bdd-anchor: ReaderConfigField
-# @bdd-hash: 8b6fe8984a14
+# @bdd-hash: eef2398eb60a
 
 Feature: config
   作为本仓维护者

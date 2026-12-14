@@ -5,7 +5,7 @@
 # @bdd-anchor: NAV_HUE_PREVIEW
 # @bdd-anchor: NAV_LIGHT_KEYS
 # @bdd-anchor: NAV_LIGHT_LABELS
-# @bdd-hash: 7d825e33ca45
+# @bdd-hash: 2f48ca681788
 
 Feature: client/rail/colors
   作为本仓维护者

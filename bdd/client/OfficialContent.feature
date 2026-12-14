@@ -4,7 +4,7 @@
 # @bdd-anchor: OfficialNode
 # @bdd-anchor: AssistantStepDelegation
 # @bdd-anchor: OfficialTail
-# @bdd-hash: 731fdfd45c5b
+# @bdd-hash: 334d044c5eaa
 
 Feature: client/OfficialContent
   作为本仓维护者

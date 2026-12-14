@@ -5,7 +5,7 @@
 # @bdd-anchor: vcpAllowSrc
 # @bdd-anchor: vcpVcShim
 # @bdd-anchor: vcpFontUrlCompat
-# @bdd-hash: 07e937c312eb
+# @bdd-hash: 3216b2c35064
 
 Feature: client/vcp/shims
   作为本仓维护者

@@ -1,6 +1,6 @@
 # @bdd-source: src/client/markdown/cjkFriendlyStrong.ts
 # @bdd-anchor: cjkFriendlyStrong
-# @bdd-hash: 3712d2fdb537
+# @bdd-hash: 2e968c9c0977
 
 Feature: client/markdown/cjkFriendlyStrong
   作为本仓维护者
