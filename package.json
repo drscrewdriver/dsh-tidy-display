@@ -44,7 +44,7 @@
     "test:official": "node scripts/verify-official-bridge.mjs",
     "test:auto-fold": "node scripts/verify-auto-fold.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "node --import tsx/esm --test tests/*.test.ts && node scripts/check-bdd-anchors.mjs",
+    "test": "node --import tsx/esm --import ./tests/lib/css-stub.mjs --test tests/*.test.ts && node scripts/check-bdd-anchors.mjs",
     "link:harness": "node scripts/link-harness-dependencies.mjs",
     "lint": "eslint .",
     "check": "npm run typecheck && npm run lint && npm test",
