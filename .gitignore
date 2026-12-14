@@ -9,3 +9,4 @@ artifacts/
 *.tgz
 .DS_Store
 .compat-results/
+.local/
