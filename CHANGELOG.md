@@ -1,12 +1,12 @@
 # Changelog
 
-## 0.9.81-rc.1 (2026-12-15)
+## 0.9.82-rc.1-rc.1 (2026-12-15)
 
 - 预发布：BDD 镜像 `bdd/client/settings-slots.feature` 与本切片同 commit；正式版为同构建双发。
 
-## 0.9.81 (2026-12-14)
+## 0.9.82-rc.1 (2026-12-14)
 
-**重打 0.9.81：0.9.4 的 tag CI 因 lockfile 未随 peer 声明重生而红，本版只修发布面。**
+**重打 0.9.82-rc.1：0.9.4 的 tag CI 因 lockfile 未随 peer 声明重生而红，本版只修发布面。**
 
 - scripts/hosts.mjs：supportedHosts 追加 0.3.0-rc.1，peerRange 上限抬到 <0.4.0-0（此前手改 package.json 被 sync-hosts 回退）。
 - pnpm-lock.yaml 重生成（react peer 放宽为 ^18.2.0 || ^19.0.0、12 个 dsh-* peer 抬上界）。
