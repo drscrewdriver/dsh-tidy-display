@@ -1,7 +1,8 @@
 # @bdd-source: src/client/theme-detect.ts
 # @bdd-anchor: ReaderTheme
 # @bdd-anchor: themeOfBody
-# @bdd-hash: c4f42ab3dd88
+# @bdd-anchor: observeTheme
+# @bdd-hash: ce661ceba4b1
 
 Feature: client/theme-detect
   作为本仓维护者
@@ -10,7 +11,7 @@ Feature: client/theme-detect
 
   Scenario: 【现状】client/theme-detect 的导出面与锚点一致
     Given 源码文件 "src/client/theme-detect.ts" 存在于当前工作树
-    And 其导出面包含 `ReaderTheme`、`themeOfBody`
+    And 其导出面包含 `ReaderTheme`、`themeOfBody`、`observeTheme`
     When 运行本仓门禁测试（含 bdd-anchors 核对）
     Then 镜像 bdd/client/theme-detect.feature 的锚点与源码导出一一对应
 

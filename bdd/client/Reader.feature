@@ -1,6 +1,6 @@
 # @bdd-source: src/client/Reader.tsx
 # @bdd-anchor: Reader
-# @bdd-hash: ce476998a678
+# @bdd-hash: d4a01de7d2ea
 
 Feature: client/Reader
   作为本仓维护者
