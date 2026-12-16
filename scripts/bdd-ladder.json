@@ -5,8 +5,8 @@
   "package": "dsh-tidy-display",
   "baseVersion": "0.9.5",
   "from": "0.9.6",
-  "to": "0.9.101",
-  "totalSlices": 96,
+  "to": "0.9.102",
+  "totalSlices": 97,
   "versionFiles": [
     "package.json",
     "CHANGELOG.md"
@@ -1175,6 +1175,18 @@
       "published": {
         "rc": true,
         "release": true
+      }
+    },
+    {
+      "index": 97,
+      "src": "src/client/theme-detect.ts",
+      "mirror": "bdd/client/theme-detect.feature",
+      "version": "0.9.102",
+      "rcVersion": "0.9.102-rc.1",
+      "type": "B",
+      "published": {
+        "rc": false,
+        "release": false
       }
     }
   ],

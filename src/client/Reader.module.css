@@ -264,7 +264,7 @@
 /* The duration stays on a step that ran long, so a slow command keeps its number;
    a fast one shows nothing once it returns. */
 .toolElapsed[data-slow] { opacity: 1; font-weight: 500;
-  color: var(--dsw-alias-state-warning-primary, #d8862c); }
+  color: var(--dsw-alias-state-warn-primary, var(--dsw-alias-state-warning-primary, #d8862c)); }
 .toolElapsed { flex: none; margin-left: 8px; font-size: 11px; line-height: 18px; opacity: .72;
   font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; white-space: nowrap; }
 [data-motion=off] .nativeToolSummary[data-running] { animation: none !important;
@@ -516,8 +516,8 @@
   font-feature-settings: "tnum"; color: var(--dsw-alias-label-caption, #86909c); }
 
 .waitOvertime { margin-left: 8px; padding: 0 6px; font-size: 11px; line-height: 16px; border-radius: 5px;
-  color: var(--dsw-alias-state-warning-primary, #d8862c);
-  background: color-mix(in srgb, var(--dsw-alias-state-warning-primary, #d8862c) 16%, transparent); }
+  color: var(--dsw-alias-state-warn-primary, var(--dsw-alias-state-warning-primary, #d8862c));
+  background: color-mix(in srgb, var(--dsw-alias-state-warn-primary, var(--dsw-alias-state-warning-primary, #d8862c)) 16%, transparent); }
 .turnStatusClock { margin-left: 8px; font-size: 13px; font-weight: 400; font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; color: var(--dsw-alias-label-caption, #86868b); -webkit-text-fill-color: var(--dsw-alias-label-caption, #86868b); }
 @keyframes dsh-turn-status-shimmer { to { background-position: 0 0; } }
 [data-motion=off] .turnStatusLabel { animation: none !important; color: var(--dsw-static-deepseek-500, #4d6bfe) !important; -webkit-text-fill-color: var(--dsw-static-deepseek-500, #4d6bfe) !important; }
@@ -806,4 +806,18 @@
 .root[data-reader-bubbles=on][data-reader-glass] .processFrame > .toolActivity {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+}
+
+/* Stock (no skin) theme: the official chat card recipe — the layer-1 floor
+   plus a thin border-l2 — instead of the three-layer plate the skins need.
+   With no skin --dsw-alias-bg-base is the opaque page colour, so the 76%
+   page-base scrim would paint a heavy grey box with a double border; the
+   stock branch keeps the skin branch untouched. */
+.root[data-reader-bubbles=on][data-reader-theme=stock] .answer,
+.root[data-reader-bubbles=on][data-reader-theme=stock] .processCommentary,
+.root[data-reader-bubbles=on][data-reader-theme=stock] .processFrame > .toolActivity,
+.root[data-reader-bubbles=on][data-reader-theme=stock] .reasonCard {
+  background: var(--dsw-alias-bg-layer-1);
+  background-image: none;
+  border: 1px solid var(--dsw-alias-border-l2);
 }

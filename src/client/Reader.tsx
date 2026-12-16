@@ -1,5 +1,5 @@
 import type {} from '@deepseek-ai/dsh-session-turn-outline/types';
-import { Fragment, memo, useCallback, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { Fragment, memo, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { ReactNode, RefObject } from 'react';
 import type { ChatConversationViewNode, ChatNode, ChatNodeKind } from '@deepseek-ai/dsh-client-ui-chat/client';
 import { JsonBlock, MarkdownText } from '@deepseek-ai/dsh-client-ui-primitives';
@@ -22,6 +22,8 @@ import { RailView } from './rail/RailView.js';
 import { presentLiveTurn, segmentLiveTurn } from './live-turn.js';
 import type { LiveStep } from './live-turn.js';
 import { bubblesOf, frostedGlassOf } from './fold-intensity.js';
+import { themeOfBody } from './theme-detect.js';
+import type { ReaderTheme } from './theme-detect.js';
 import { ChoreographedFlow, useFlowChat } from './ChoreographedFlow.js';
 import { ClosedProcessSummary } from './ClosedProcessSummary.js';
 import { StickyLane } from './StickyLane.js';
@@ -685,6 +687,24 @@ export function Reader(props: ReaderProps) {
   }, [autoFold, props.actions]);
   const frostedGlass = frostedGlassOf(prefsSnap);
   const bubbles = bubblesOf(prefsSnap);
+  // Skin vs stock theme: skins paint translucent/glass plates, while the stock
+  // theme needs the official lightweight card. Track the body/html attributes so
+  // toggling a skin takes effect without a reload.
+  const [theme, setTheme] = useState<ReaderTheme>(() => themeOfBody(
+    typeof document === 'undefined' ? null : document.body,
+    typeof window === 'undefined' ? null : window,
+  ));
+  useEffect(() => {
+    if (typeof document === 'undefined' || typeof window === 'undefined' || typeof MutationObserver === 'undefined') return;
+    const body = document.body;
+    const docEl = document.documentElement;
+    const sync = () => setTheme(themeOfBody(body, window));
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(body, { attributes: true });
+    if (docEl) observer.observe(docEl, { attributes: true });
+    return () => observer.disconnect();
+  }, []);
   const streamMotion = useMemo(() => ({ enabled: motion, activatedAt: activatedAt.current }), [motion]);
   const groups = useMemo(() => groupNodes(order, key => nodes.get(key)), [order, nodes, timeline]);
   const isAwaitingModel = useMemo(() => {
@@ -757,7 +777,7 @@ export function Reader(props: ReaderProps) {
 
   // ChatView publishes data-chat-flow="" on its column. Skins treat a
   // scrollport without that hook as inspect-only and hide [data-composer-seat].
-  return <StreamMotionContext.Provider value={streamMotion}><div ref={root} className={css.root} data-reader-build="0.4.5-local.1" data-dsh-tidy-display="0.4.5-local.1" data-reader-wait-clock-version="input-v1" data-reader-wait-start={waitAnchor.time ?? undefined} data-motion={motion ? 'on' : 'off'} data-reader-glass={frostedGlass || undefined} data-reader-bubbles={bubbles ? 'on' : 'off'} data-reader-auto-fold={autoFold ? 'on' : 'off'}>
+  return <StreamMotionContext.Provider value={streamMotion}><div ref={root} className={css.root} data-reader-build="0.4.5-local.1" data-dsh-tidy-display="0.4.5-local.1" data-reader-wait-clock-version="input-v1" data-reader-wait-start={waitAnchor.time ?? undefined} data-motion={motion ? 'on' : 'off'} data-reader-glass={frostedGlass || undefined} data-reader-bubbles={bubbles ? 'on' : 'off'} data-reader-theme={theme} data-reader-auto-fold={autoFold ? 'on' : 'off'}>
     <RailView enabled={railEnabled} side={railSide} style={railStyle} ring={railRing} hideOfficialNav={hideOfficialNav} hasMore={hasMore} loadOlder={props.loadOlder} />
     <div className={css.column} data-chat-flow="">
       <StickyLane kind="toolbar" className={css.toolbar}>
