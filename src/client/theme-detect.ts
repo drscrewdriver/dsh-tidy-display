@@ -27,3 +27,26 @@ export function themeOfBody(body: Element | null, view: Window | null): ReaderTh
   }
   return 'stock';
 }
+
+/**
+ * Subscribe to body/html attribute changes and report the theme after each.
+ *
+ * The initial theme is reported synchronously, so the reader root always
+ * carries `data-reader-theme` even before any mutation happens. Toggling a skin
+ * (adding or removing its body attribute) therefore takes effect without a
+ * reload. Returns the disconnect function for React's effect cleanup.
+ */
+export function observeTheme(
+  body: Element | null,
+  view: Window | null,
+  onChange: (theme: ReaderTheme) => void,
+  ObserverCtor: typeof MutationObserver | undefined = typeof MutationObserver === 'undefined' ? undefined : MutationObserver,
+): () => void {
+  onChange(themeOfBody(body, view));
+  if (body === null || ObserverCtor === undefined) return () => {};
+  const docEl = body.ownerDocument?.documentElement ?? null;
+  const observer = new ObserverCtor(() => onChange(themeOfBody(body, view)));
+  observer.observe(body, { attributes: true });
+  if (docEl !== null) observer.observe(docEl, { attributes: true });
+  return () => observer.disconnect();
+}

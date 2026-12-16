@@ -22,7 +22,7 @@ import { RailView } from './rail/RailView.js';
 import { presentLiveTurn, segmentLiveTurn } from './live-turn.js';
 import type { LiveStep } from './live-turn.js';
 import { bubblesOf, frostedGlassOf } from './fold-intensity.js';
-import { themeOfBody } from './theme-detect.js';
+import { themeOfBody, observeTheme } from './theme-detect.js';
 import type { ReaderTheme } from './theme-detect.js';
 import { ChoreographedFlow, useFlowChat } from './ChoreographedFlow.js';
 import { ClosedProcessSummary } from './ClosedProcessSummary.js';
@@ -695,15 +695,8 @@ export function Reader(props: ReaderProps) {
     typeof window === 'undefined' ? null : window,
   ));
   useEffect(() => {
-    if (typeof document === 'undefined' || typeof window === 'undefined' || typeof MutationObserver === 'undefined') return;
-    const body = document.body;
-    const docEl = document.documentElement;
-    const sync = () => setTheme(themeOfBody(body, window));
-    sync();
-    const observer = new MutationObserver(sync);
-    observer.observe(body, { attributes: true });
-    if (docEl) observer.observe(docEl, { attributes: true });
-    return () => observer.disconnect();
+    if (typeof document === 'undefined' || typeof window === 'undefined') return;
+    return observeTheme(document.body, window, setTheme);
   }, []);
   const streamMotion = useMemo(() => ({ enabled: motion, activatedAt: activatedAt.current }), [motion]);
   const groups = useMemo(() => groupNodes(order, key => nodes.get(key)), [order, nodes, timeline]);

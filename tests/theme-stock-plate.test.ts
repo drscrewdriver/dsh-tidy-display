@@ -8,6 +8,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const css = readFileSync(resolve(root, 'src/client/Reader.module.css'), 'utf8');
 const cssNoComments = css.replace(/\/\*[\s\S]*?\*\//g, '');
 const reader = readFileSync(resolve(root, 'src/client/Reader.tsx'), 'utf8');
+const themeDetect = readFileSync(resolve(root, 'src/client/theme-detect.ts'), 'utf8');
 const contextCss = readFileSync(resolve(root, 'src/client/native/ContextBody.module.css'), 'utf8');
 
 /** The selector block that starts at `marker` and runs to its closing brace. */
@@ -39,7 +40,8 @@ test('stock branch keeps the four reader plates on the official lightweight reci
 test('Reader publishes the detected theme on its root', () => {
   assert.match(reader, /data-reader-theme=\{theme\}/);
   assert.match(reader, /themeOfBody\(/);
-  assert.match(reader, /new MutationObserver\(/);
+  assert.match(reader, /observeTheme\(/);
+  assert.match(themeDetect, /new ObserverCtor\(/);
 });
 
 test('the undefined stock tokens are corrected', () => {
