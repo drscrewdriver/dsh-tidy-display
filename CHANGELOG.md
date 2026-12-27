@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.103-rc.1 — 2026-12-27
+
+**DSH 0.4.0 适配（rc 预发布，不改 latest）**
+
+- `remote` 服务软读回退键改用冒号：`remote:session`（`src/client/index.tsx` 两处、warn 文案同步）与 `remote:skills`（`src/client/settings.tsx`）；常量在 0.4.0-alpha.1 起点号写法仅静默兼容。
+- `engines.dsh` 与全部 `@deepseek-ai/dsh-*` peer 上界抬到 `<0.5.0-0`；`scripts/hosts.mjs` 真源同步，README 各语 host 表由 sync-hosts 重生成。
+- 验证：typecheck 0 错；`npm test` 336/336；rc 通道发布不动 `latest`。
+
 ## 0.9.102-rc.1 (2026-12-15)
 
 - 预发布：BDD 镜像 `bdd/client/settings-slots.feature` 与本切片同 commit；正式版为同构建双发。

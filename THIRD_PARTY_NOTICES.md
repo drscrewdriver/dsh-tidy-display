@@ -32,6 +32,19 @@ publishing and diagnostic strips are omitted; the render target is this
 plugin's own `DshUiCard`. The MIT license text below covers the ported
 portions.
 
+## dsh-raw-html-v2 VCP engine
+
+`assets/vendor/vcp-engine-v1.js` is copied from
+[`dsh-raw-html-v2`](https://github.com/plolpl789/dsh-raw-html-v2) (MIT license,
+Copyright (c) 2026 Lanxi / dsh-raw-html-v2 contributors); only the upstream
+localStorage self-check block is removed. The fence splitter, scoped-CSS /
+root-font-lock and self-heal layers in `src/client/vcp` are ports of the same
+engine's client integration, adapted to this plugin's routes: trusted-mode
+`eval` is not ported (cards with `<script>` use the sandboxed iframe), no fonts
+are bundled, and the unified protocol teaching in `src/protocol-teaching.ts` is
+this plugin's own text derived from the upstream teachings. The MIT license
+text below covers the vendored and ported portions.
+
 ## DeepSeek Harness native process presentation
 
 `src/client/native` copies the native context rows, form-specific context bodies, reference icon and pure tool summary model. `upstream.json` records the source commit and each original hash. The only adaptations are public type imports, relative ESM suffixes and a local icon path. The MIT license below covers these files. No Host, model, SDK, Agent or tool execution source is included or modified.

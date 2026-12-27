@@ -43,7 +43,7 @@ function createSkillProbe(ctx: Context): SkillStatusProbe {
     listRemoteSkills: async () => {
       const remote = softSvc(ctx, 'remote') as unknown as { skills?: RemoteSkillsFace } | undefined;
       const skills = remote?.skills
-        ?? (ctx.get?.('remote.skills') as RemoteSkillsFace | undefined)
+        ?? (ctx.get?.('remote:skills') as RemoteSkillsFace | undefined)
         ?? ((ctx.get?.('remote') as { skills?: RemoteSkillsFace } | undefined)?.skills);
       const sessions = ctx.sessions as { list?: { getSnapshot?: () => { ids?: string[]; byId?: Record<string, unknown> } } } | undefined;
       const sessionId = firstSessionId(sessions?.list?.getSnapshot?.());

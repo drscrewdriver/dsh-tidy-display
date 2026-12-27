@@ -61,7 +61,7 @@ async function openWorkspacePath(
 ): Promise<void> {
   const remote = softSvc(ctx, 'remote') as unknown as { session?: { openWorkspacePath: (arg: { path: string }) => Promise<{ ok: boolean; error?: { message: string } }> } } | undefined;
   const remoteSession = remote?.session
-    ?? (ctx.get?.('remote.session') as unknown as { openWorkspacePath: (arg: { path: string }) => Promise<{ ok: boolean; error?: { message: string } }> } | undefined)
+    ?? (ctx.get?.('remote:session') as unknown as { openWorkspacePath: (arg: { path: string }) => Promise<{ ok: boolean; error?: { message: string } }> } | undefined)
     ?? ((ctx.get?.('remote') as unknown as { session?: { openWorkspacePath: (arg: { path: string }) => Promise<{ ok: boolean; error?: { message: string } }> } })?.session);
   if (remoteSession?.openWorkspacePath) {
     const result = await remoteSession.openWorkspacePath({ path });
@@ -69,7 +69,7 @@ async function openWorkspacePath(
       console.warn('[dsh-tidy-display] openWorkspacePath failed:', result?.error?.message);
     }
   } else {
-    console.warn('[dsh-tidy-display] remote.session is not available');
+    console.warn('[dsh-tidy-display] remote:session is not available');
   }
 }
 
@@ -78,7 +78,7 @@ export { McpAppFrame } from './McpAppFrame.js';
 export const name = 'dsh-tidy-display-client';
 // Generation-neutral trio only: declaring an absent old-line service in the
 // top-level list pends the whole client entry forever (web boot refuses to
-// render). conversation/uiConversation/remote/remote.session ride softSvc.
+// render). conversation/uiConversation/remote/remote:session ride softSvc.
 export const inject = ['slots', 'sessions', 'locale'];
 
 export function apply(ctx: Context): void {
@@ -319,7 +319,7 @@ export function apply(ctx: Context): void {
             const parentDir = dirname(targetPath);
             const remote = softSvc(ctx, 'remote') as unknown as { session?: { openWorkspacePath: (arg: { path: string }) => Promise<{ ok: boolean; error?: { message: string } }> } } | undefined;
             const remoteSession = remote?.session
-              ?? (ctx.get?.('remote.session') as unknown as { openWorkspacePath: (arg: { path: string }) => Promise<{ ok: boolean; error?: { message: string } }> } | undefined);
+              ?? (ctx.get?.('remote:session') as unknown as { openWorkspacePath: (arg: { path: string }) => Promise<{ ok: boolean; error?: { message: string } }> } | undefined);
             if (remoteSession?.openWorkspacePath) {
               await remoteSession.openWorkspacePath({ path: parentDir });
             }
