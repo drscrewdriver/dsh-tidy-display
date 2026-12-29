@@ -72,6 +72,16 @@ test('教学段明令 steps 用对象数组而非字符串数组', () => {
   assert.match(flat, /不是字符串数组/, '须点名禁止字符串数组写法')
 })
 
+test('教学段给出 pairs 条目形状与硬限(守卫等价前提)', () => {
+  // 守卫逐项剥除/截断,任一失配整条围栏降级;教学必须给形状与硬限,
+  // 否则模型凭直觉写 [[k,v]] 或超限表/串(0.9.104 诊断: docs/genui-fence-fallback-diagnosis.md)。
+  assert.match(flat, /条目形状是 `\[\{key,value\}\]`/, 'pairs 条目形状必须给出')
+  assert.match(flat, /禁二维数组 `\[\[k,v\]\]`/, '须点名禁止二维数组写法')
+  assert.match(flat, /table ≤50 行 ≤12 列/, 'table 硬限必须给出')
+  assert.match(flat, /单字符串 ≤2000 字符/, '字符串硬限必须给出')
+  assert.match(flat, /未知字段会被守卫剥除/, '须说明未知字段被剥')
+})
+
 test('字段名带别名禁令说明后果(整条围栏退回代码块)', () => {
   assert.match(flat, /整条围栏连同同围栏内其他组件一起退回普通代码块/)
 })
