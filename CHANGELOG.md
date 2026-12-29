@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.104 — 2026-12-29
+
+**修：```dsh-ui 围栏频繁降级为普通代码块——教学缺口(形状与硬限)，根因见 `docs/genui-fence-fallback-diagnosis.md`。**
+
+- 守卫要求接管前后逐字等价；注入协议文本只说「keyvalue 是 pairs」而未给条目形状与硬限，模型把 `pairs` 写成二维数组 `[[k,v]]`、超限表/串无从自查，整条围栏被降级。
+- 教学补全：`pairs` 条目形状 `[{key,value}]`；硬限清单(table ≤50 行 ≤12 列、单字符串 ≤2000 字符、pairs ≤24、未知字段被剥)。接管门本身不动。
+- 验证：typecheck 0 错；`npm test` 全绿；`tests/protocol-teaching-fields.test.ts` 新增断言，教学回退即红。
+
 ## 0.9.103 — 2026-12-27
 
 **正式版**：与 `0.9.103-rc.1` 同构建转正（代码一致，经 rc 通道验证）。
