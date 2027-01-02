@@ -1,6 +1,6 @@
 {
   "name": "dsh-tidy-display",
-  "version": "0.9.104",
+  "version": "0.9.105",
   "description": "Beautifies and improves the DeepSeek Harness display: reading view, message rail, and rich-text replies — dsh-ui interactive components, Mermaid diagrams and VCP raw-HTML cards absorbed from dsh-genui and dsh-raw-html-v2. For Harness 0.1.0-0.3.0 (all rc).",
   "type": "module",
   "license": "MIT",

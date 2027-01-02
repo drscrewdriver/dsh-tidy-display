@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.9.105 · 2027-01-02
 
 **新：渲染坞总开关 `renderDockEnabled`（issue #2）——右下角胶囊排对部分用户没有必要，可整体隐藏。**
 
@@ -234,7 +234,7 @@
 - `eslint` 忽略 `.delivery/**`（fixture 构建产物）。
 - 新增复现 fixture `tests/browser-fold-scroll-issue.tsx`（闭合轮 + 双吸顶车道 + 长回答表格），`node scripts/build-motion-fixture.mjs tests/browser-fold-scroll-issue.tsx` 构建。
 
-## Unreleased
+## 0.9.105 · 2027-01-02
 
 - Package renamed to the unscoped **`dsh-tidy-display`** and republished: `package.json` name, `src/dsh-tidy-display.ts` module id, tsdown bundle id, and the `cordis.patch.yml` insert row all move together (the module-id-equals-package-name invariant is unchanged, just re-pinned to the new name). The earlier scoped publish `@drscrewdriver/dsh-tidy-display@0.1.0` remains on npm but is superseded — install by the bare name (`dsh plugin --profile web add dsh-tidy-display`). dist-tags: `dsh-0.1.7` and `latest`, both → 0.1.0.
 
