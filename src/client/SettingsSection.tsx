@@ -27,6 +27,7 @@ export interface ReaderPrefsSnapshot {
   railStyle?: 'bar' | 'dot';
   railRing?: boolean;
   hideOfficialNav?: boolean;
+  renderDockEnabled?: boolean;
   renderTimingProbe?: boolean;
   railColor?: string;
   railColorCustom?: string;
@@ -54,6 +55,7 @@ export interface OpenPrefs {
     setRailStyle?: (value: 'bar' | 'dot') => void;
     setRailRing?: (value: boolean) => void;
     setHideOfficialNav?: (value: boolean) => void;
+    setRenderDockEnabled?: (value: boolean) => void;
     setRenderTimingProbe?: (value: boolean) => void;
     setRailColor?: (value: string) => void;
     setRailColorCustom?: (value: string) => void;
@@ -180,6 +182,7 @@ export function SettingsSection(props: SettingsProps) {
   const railStyle = snap.railStyle === 'dot' ? 'dot' : 'bar';
   const railRing = snap.railRing === true;
   const takeover = snap.hideOfficialNav !== false;
+  const dockOn = snap.renderDockEnabled !== false;
   const probe = snap.renderTimingProbe === true;
   // The diagnostics line is a snapshot, not a subscription: poll only while the
   // probe is on (off → one string, zero timers).
@@ -501,6 +504,22 @@ export function SettingsSection(props: SettingsProps) {
           data-on={takeover || undefined}
           data-tidy-display-takeover={takeover ? 'on' : 'off'}
           onClick={() => { props.prefs.actions.setHideOfficialNav?.(!takeover); }}
+        />
+      </div>
+
+      <div className={css.row}>
+        <div className={css.rowText}>
+          <div className={css.title}>{text(props, copy, 'dockTitle')}</div>
+          <div className={css.desc}>{text(props, copy, 'dockDescription')}</div>
+        </div>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={dockOn}
+          className={css.switch}
+          data-on={dockOn || undefined}
+          data-tidy-display-render-dock={dockOn ? 'on' : 'off'}
+          onClick={() => { props.prefs.actions.setRenderDockEnabled?.(!dockOn); }}
         />
       </div>
 

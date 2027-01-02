@@ -18,6 +18,7 @@ export interface ReaderPrefsSnapshot {
     railStyle?: 'bar' | 'dot';
     railRing?: boolean;
     hideOfficialNav?: boolean;
+    renderDockEnabled?: boolean;
     renderTimingProbe?: boolean;
     railColor?: string;
     railColorCustom?: string;
@@ -44,6 +45,7 @@ export interface OpenPrefs {
         setRailStyle?: (value: 'bar' | 'dot') => void;
         setRailRing?: (value: boolean) => void;
         setHideOfficialNav?: (value: boolean) => void;
+        setRenderDockEnabled?: (value: boolean) => void;
         setRenderTimingProbe?: (value: boolean) => void;
         setRailColor?: (value: string) => void;
         setRailColorCustom?: (value: string) => void;

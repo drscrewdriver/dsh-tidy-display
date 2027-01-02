@@ -124,6 +124,7 @@ export const RenderDock = memo(function RenderDock({ prefs }: { prefs: DockPrefs
   const segmentCards = snap.segmentCards !== false;
   const collapse = snap.cardCollapseDefault !== false;
   const mode = snap.renderMode === 'delegate' ? 'delegate' : 'native';
+  const dockEnabled = snap.renderDockEnabled !== false;
 
   // 位置冲突:raw-html-v2 的可信徽章占同一坐标(right:14px;bottom:14px)时上移让位
   useEffect(() => {
@@ -179,6 +180,9 @@ export const RenderDock = memo(function RenderDock({ prefs }: { prefs: DockPrefs
   }, [])
 
   const rawHtmlV2Missing = mode === 'delegate' && !coinstalled.rawHtmlV2
+
+  // 总开关关闭：整个渲染坞不渲染（设置页仍可重新打开；快照订阅保证即时生效）。
+  if (!dockEnabled) return null
 
   return (
     <div

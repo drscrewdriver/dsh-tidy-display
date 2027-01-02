@@ -37,6 +37,8 @@ export type SettingsCopyKey =
   | 'railRingDescription'
   | 'takeoverTitle'
   | 'takeoverDescription'
+  | 'dockTitle'
+  | 'dockDescription'
   | 'colorBarTitle'
   | 'colorAccentTitle'
   | 'colorAuto'
@@ -88,6 +90,8 @@ export const en: SettingsCopy = {
   railRingDescription: 'On by default (matches the store default): a soft white sheen laid beneath the current and hovered marks, keeping them readable over busy wallpapers.',
   takeoverTitle: 'Take over the official rail',
   takeoverDescription: 'On by default: in the conversation view this rail replaces the official right-edge TurnNavigator (hidden, not unmounted). Turn off to hand the conversation view back to the official rail — this rail yields there. The reading view always uses this rail. At narrow widths the harness auto-hides the official rail; this switch restores it when off.',
+  dockTitle: 'Hide the render dock',
+  dockDescription: 'On by default: the bottom-right capsule row (render mode / segment cards / collapse / gear) stays visible in both views. Turn this off to hide the whole dock; the settings page can turn it back on.',
   colorBarTitle: 'Mark color',
   colorAccentTitle: 'Accent color',
   colorAuto: 'Auto',
@@ -142,6 +146,8 @@ export const zh: SettingsCopy = {
   railRingDescription: '默认开启：在当前轮与悬停轮的标记底下垫一层白色柔光，复杂壁纸上也能看清标记。',
   takeoverTitle: '接管官方消息轨',
   takeoverDescription: '默认开启：对话视图由本轨替换官方右缘 TurnNavigator（隐藏而非卸载）。关闭后对话视图交还官方轨，本轨在对话视图让位；阅读视图始终用本轨。窄宽度下宿主会自藏官方轨，关闭本开关时会一并恢复。',
+  dockTitle: '隐藏渲染坞',
+  dockDescription: '默认开启：右下角胶囊排（渲染模式/分段卡片/折叠/齿轮）在双视图常驻。关闭后整排隐藏；仍可从设置页重新打开。',
   colorBarTitle: '标记色',
   colorAccentTitle: '强调色',
   colorAuto: '自动',
@@ -196,6 +202,8 @@ export const fr: SettingsCopy = {
   railRingDescription: 'Activé par défaut (conforme au réglage d’origine) : un doux halo blanc posé sous les repères actifs et survolés, pour rester lisibles sur les fonds d’écran chargés.',
   takeoverTitle: 'Remplacer le rail officiel',
   takeoverDescription: 'Activé par défaut : dans la vue de conversation, ce rail remplace le TurnNavigator officiel du bord droit (masqué, pas démonté). Désactivez pour rendre la vue de conversation au rail officiel — ce rail s’y efface. La vue de lecture utilise toujours ce rail. Aux petites largeurs le harnais masque le rail officiel de lui-même ; ce commutateur le restaure quand il est désactivé.',
+  dockTitle: 'Masquer le dock de rendu',
+  dockDescription: 'Activé par défaut : la rangée de capsules en bas à droite (mode de rendu / cartes segmentées / repli / engrenage) reste visible dans les deux vues. Désactivez pour masquer tout le dock ; la page des paramètres peut le réactiver.',
   colorBarTitle: 'Couleur des repères',
   colorAccentTitle: 'Couleur d’accent',
   colorAuto: 'Auto',
@@ -250,6 +258,8 @@ export const de: SettingsCopy = {
   railRingDescription: 'Standardmäßig ein (entspricht dem Store-Standard): ein weicher weißer Schimmer unter der aktuellen und der überfahrenen Marke, damit beide vor bunten Hintergründen lesbar bleiben.',
   takeoverTitle: 'Offizielle Leiste übernehmen',
   takeoverDescription: 'Standardmäßig ein: In der Konversationsansicht ersetzt diese Leiste den offiziellen TurnNavigator am rechten Rand (verborgen, nicht entfernt). Ausschalten, um die Konversationsansicht an die offizielle Leiste zurückzugeben — diese Leiste weicht dort. Die Leseansicht nutzt immer diese Leiste. Bei schmalen Breiten verbirgt der Host die offizielle Leiste selbst; dieser Schalter stellt sie bei ausgeschaltetem Zustand wieder her.',
+  dockTitle: 'Render-Dock ausblenden',
+  dockDescription: 'Standardmäßig ein: Die Kapselreihe unten rechts (Rendermodus / Segmentkarten / Einklappen / Zahnrad) bleibt in beiden Ansichten sichtbar. Ausschalten blendet das gesamte Dock aus; die Seite Einstellungen kann es wieder einschalten.',
   colorBarTitle: 'Markierungsfarbe',
   colorAccentTitle: 'Akzentfarbe',
   colorAuto: 'Auto',
@@ -304,6 +314,8 @@ export const it: SettingsCopy = {
   railRingDescription: 'Attivo per impostazione predefinita (come il valore di origine): un delicato alone bianco sotto i segni correnti e puntati, per tenerli leggibili su sfondi molto carichi.',
   takeoverTitle: 'Sostituisci la barra ufficiale',
   takeoverDescription: 'Attivo per impostazione predefinita: nella vista conversazione questa barra sostituisce il TurnNavigator ufficiale sul bordo destro (nascosto, non smontato). Disattiva per restituire la vista conversazione alla barra ufficiale — questa barra cede lì. La vista di lettura usa sempre questa barra. Alle larghezze ridotte l’host nasconde da solo la barra ufficiale; questo interruttore la ripristina quando è disattivato.',
+  dockTitle: 'Nascondi il dock di rendering',
+  dockDescription: 'Attivo per impostazione predefinita: la fila di capsule in basso a destra (modalità di rendering / carte segmentate / compressione / ingranaggio) resta visibile in entrambe le viste. Disattivalo per nascondere tutto il dock; la pagina impostazioni può riattivarlo.',
   colorBarTitle: 'Colore dei segni',
   colorAccentTitle: 'Colore d’accento',
   colorAuto: 'Auto',
@@ -358,6 +370,8 @@ export const ru: SettingsCopy = {
   railRingDescription: 'По умолчанию включено (совпадает с исходным значением): мягкий белый ореол под текущей и подсвеченной отметками, чтобы их было видно на пёстрых обоях.',
   takeoverTitle: 'Заменить штатную дорожку',
   takeoverDescription: 'По умолчанию включено: в режиме беседы эта дорожка заменяет штатный TurnNavigator у правого края (скрывается, а не удаляется). Выключите, чтобы вернуть режим беседы штатной дорожке — эта дорожка там уступает. Режим чтения всегда использует эту дорожку. На узкой ширине хост скрывает штатную дорожку сам; этот переключатель возвращает её, когда выключен.',
+  dockTitle: 'Скрыть док рендеринга',
+  dockDescription: 'По умолчанию включено: ряд капсул внизу справа (режим рендеринга / сегментные карточки / сворачивание / шестерёнка) остаётся видимым в обоих режимах. Отключите, чтобы скрыть весь док; страница настроек может включить его снова.',
   colorBarTitle: 'Цвет отметок',
   colorAccentTitle: 'Акцентный цвет',
   colorAuto: 'Авто',
@@ -412,6 +426,8 @@ export const es: SettingsCopy = {
   railRingDescription: 'Activado por defecto (coincide con el valor de fábrica): un suave brillo blanco bajo las marcas actual y apuntada, para que sigan legibles sobre fondos con muchos detalles.',
   takeoverTitle: 'Reemplazar el raíl oficial',
   takeoverDescription: 'Activado por defecto: en la vista de conversación este raíl sustituye al TurnNavigator oficial del borde derecho (oculto, no desmontado). Desactívalo para devolver la vista de conversación al raíl oficial — este raíl cede allí. La vista de lectura siempre usa este raíl. En anchos reducidos el anfitrión oculta el raíl oficial por sí mismo; este interruptor lo restaura cuando está apagado.',
+  dockTitle: 'Ocultar el dock de renderizado',
+  dockDescription: 'Activado por defecto: la fila de cápsulas abajo a la derecha (modo de renderizado / tarjetas segmentadas / colapso / engranaje) sigue visible en ambas vistas. Desactívalo para ocultar todo el dock; la página de ajustes puede volver a activarlo.',
   colorBarTitle: 'Color de las marcas',
   colorAccentTitle: 'Color de acento',
   colorAuto: 'Auto',
@@ -466,6 +482,8 @@ export const ja: SettingsCopy = {
   railRingDescription: 'デフォルト on：現在のターンとホバー中のターンの目印の下に白いやわらかい光を敷き、複雑な壁紙でも目印を読みやすくします。',
   takeoverTitle: '公式メッセージレールを代行',
   takeoverDescription: 'デフォルト on：公式の右端 TurnNavigator を非表示にします（アンマウントではなく非表示）ので、このレールだけが残り、off にすると両方のレールが出ます。',
+  dockTitle: 'レンダリングドックを隠す',
+  dockDescription: 'デフォルト on：右下のカプセル列（レンダリングモード／セグメントカード／折りたたみ／歯車）が両ビューに常駐します。オフにすると列全体を隠します；設定ページから再度オンにできます。',
   colorBarTitle: '目印の色',
   colorAccentTitle: 'アクセントカラー',
   colorAuto: '自動',
@@ -520,6 +538,8 @@ export const ko: SettingsCopy = {
   railRingDescription: '기본 켬: 현재 턴과 호버 중인 턴의 표시 아래에 흰색 은은한 빛을 깔아 복잡한 배경화면에서도 표시를 읽기 쉽게 합니다.',
   takeoverTitle: '공식 메시지 레일 대체',
   takeoverDescription: '기본 켬: 공식 오른쪽 끝 TurnNavigator 를 숨깁니다(제거가 아니라 숨김). 이 레일만 남기고, 끄면 두 레일이 함께 나타납니다.',
+  dockTitle: '렌더링 독 숨기기',
+  dockDescription: '기본 켬: 오른쪽 아래 캡슐 열(렌더링 모드/세그먼트 카드/접기/톱니바퀴)이 두 뷰에 상주합니다. 끄면 열 전체를 숨깁니다; 설정 페이지에서 다시 켤 수 있습니다.',
   colorBarTitle: '표시 색',
   colorAccentTitle: '강조 색',
   colorAuto: '자동',
@@ -574,6 +594,8 @@ export const pt: SettingsCopy = {
   railRingDescription: 'Ativado por padrão (igual ao valor de fábrica): um brilho branco suave sob as marcas da rodada atual e da rodada em hover, para que continuem legíveis sobre papéis de parede movimentados.',
   takeoverTitle: 'Substituir a trilha oficial',
   takeoverDescription: 'Ativado por padrão: na vista de conversa esta trilha substitui o TurnNavigator oficial da borda direita (oculto, não desmontado). Desative para devolver a vista de conversa à trilha oficial — esta trilha cede ali. A vista de leitura sempre usa esta trilha. Em larguras reduzidas o host oculta a trilha oficial por conta própria; este interruptor a restaura quando desligado.',
+  dockTitle: 'Ocultar o dock de renderização',
+  dockDescription: 'Ativado por padrão: a fileira de cápsulas na parte inferior direita (modo de renderização / cartões segmentados / recolhimento / engrenagem) permanece visível nas duas vistas. Desative para ocultar todo o dock; a página de configurações pode reativá-lo.',
   colorBarTitle: 'Cor das marcas',
   colorAccentTitle: 'Cor de destaque',
   colorAuto: 'Automática',

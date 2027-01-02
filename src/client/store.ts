@@ -51,6 +51,12 @@ export interface ReaderState {
    */
   hideOfficialNav: boolean;
   /**
+   * Master switch for the bottom-right render dock (capsule row: render mode /
+   * segment cards / collapse / gear). Off hides the whole dock; the settings
+   * page can turn it back on. Default on.
+   */
+  renderDockEnabled: boolean;
+  /**
    * Mermaid render timing probe. Diagnostic only: on, it writes User Timing
    * marks and registers a long-task observer for every diagram render.
    * Default off so nobody pays for a measurement they did not ask for.
@@ -119,6 +125,7 @@ export function createReaderStore(): EngineStoreHandle<ReaderState, ReaderAction
       // (the user-facing requirement was "selectable AND visible").
       railRing: true,
       hideOfficialNav: true,
+      renderDockEnabled: true,
       renderTimingProbe: false,
       railColor: 'auto',
       railColorCustom: '',
@@ -150,6 +157,7 @@ export function createReaderStore(): EngineStoreHandle<ReaderState, ReaderAction
       setRailStyle: (draft, value: 'bar' | 'dot') => { draft.railStyle = value; },
       setRailRing: (draft, value: boolean) => { draft.railRing = value; },
       setHideOfficialNav: (draft, value: boolean) => { draft.hideOfficialNav = value; },
+      setRenderDockEnabled: (draft, value: boolean) => { draft.renderDockEnabled = value; },
       setRenderTimingProbe: (draft, value: boolean) => { draft.renderTimingProbe = value; },
       setRailColor: (draft, value: string) => { draft.railColor = value; },
       setRailColorCustom: (draft, value: string) => { draft.railColorCustom = value; },

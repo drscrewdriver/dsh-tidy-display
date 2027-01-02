@@ -44,6 +44,7 @@ export const Config = z.object({
 	railStyle: volatileField(z.union(['bar', 'dot']).default('bar')),
 	railRing: bool(z.boolean().default(true)),
 	hideOfficialNav: bool(z.boolean().default(true)),
+	renderDockEnabled: bool(z.boolean().default(true)),
 	railColor: volatileField(z.union(['auto', 'hue', 'custom']).default('auto')),
 	railColorCustom: volatileField(z.string().default('')),
 	railColorLight: volatileField(z.string().default('l3')),

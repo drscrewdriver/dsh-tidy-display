@@ -22,6 +22,8 @@ export interface ReaderConfig {
 	railStyle: 'bar' | 'dot';
 	railRing: boolean;
 	hideOfficialNav: boolean;
+	/** 右下角渲染坞总开关：关闭后整排胶囊（渲染模式/分段卡片/折叠/齿轮）不渲染 */
+	renderDockEnabled: boolean;
 	railColor: string;
 	railColorCustom: string;
 	railColorLight: string;
@@ -45,6 +47,7 @@ export const READER_CONFIG_FIELDS = [
 	'railStyle',
 	'railRing',
 	'hideOfficialNav',
+	'renderDockEnabled',
 	'railColor',
 	'railColorCustom',
 	'railColorLight',
@@ -70,6 +73,7 @@ export const READER_CONFIG_DEFAULTS: Record<ReaderConfigField, unknown> = {
 	railStyle: 'bar',
 	railRing: true,
 	hideOfficialNav: true,
+	renderDockEnabled: true,
 	railColor: 'auto',
 	railColorCustom: '',
 	railColorLight: 'l3',

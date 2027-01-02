@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+**新：渲染坞总开关 `renderDockEnabled`（issue #2）——右下角胶囊排对部分用户没有必要，可整体隐藏。**
+
+- 新增 volatile 配置字段 `renderDockEnabled`（默认 true）：关闭后右下角整排胶囊（渲染模式/分段卡片/折叠/齿轮）不渲染；config-bridge 双向同步，设置页可随时重新打开。
+- 设置页新增开关行（10 语文案齐）；`tests/dock-visibility.test.ts` 源码守卫：门控被删（回到永远渲染）即红。
+
 ## 0.9.104 — 2026-12-29
 
 **修：```dsh-ui 围栏频繁降级为普通代码块——教学缺口(形状与硬限)，根因见 `docs/genui-fence-fallback-diagnosis.md`。**
